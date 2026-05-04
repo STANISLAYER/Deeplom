@@ -1,0 +1,39 @@
+.chat-page {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.connection-status {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  text-align: center;
+  padding: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  animation: slideUp 0.3s ease-out;
+}
+
+.connection-status.connecting {
+  background: var(--warning);
+  color: #333;
+}
+
+.connection-status.error {
+  background: var(--danger);
+  color: white;
+}
+
+.connection-status.connected {
+  background: var(--accent);
+  color: white;
+  animation: fadeIn 0.3s ease, fadeOut 0.3s ease 2s forwards;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
