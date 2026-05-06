@@ -86,6 +86,25 @@ public class ChatService {
         return toDto(chatRoom);
     }
 
+    @Transactional
+    public ChatRoomDto updateAvatar(Long chatId, String avatarUrl) {
+        ChatRoom chatRoom = chatRoomRepository.findById(chatId)
+                .orElseThrow(() -> new RuntimeException("Чат не найден"));
+        chatRoom.setAvatarUrl(avatarUrl);
+        chatRoom = chatRoomRepository.save(chatRoom);
+        return toDto(chatRoom);
+    }
+
+    @Transactional
+    public void deleteChat(Long chatId, Long userId) {
+        ChatRoom chatRoom = chatRoomRepository.findById(chatId)
+                .orElseThrow(() -> new RuntimeException("Чат не найден"));
+        if (!chatRoom.getCreatorId().equals(userId)) {
+            throw new RuntimeException("Только создатель может удалить чат");
+        }
+        chatRoomRepository.delete(chatRoom);
+    }
+
     public boolean isParticipant(Long chatId, Long userId) {
         return chatParticipantRepository.existsByChatRoomIdAndUserId(chatId, userId);
     }
@@ -100,6 +119,7 @@ public class ChatService {
                 .name(chatRoom.getName())
                 .type(chatRoom.getType().name())
                 .creatorId(chatRoom.getCreatorId())
+                .avatarUrl(chatRoom.getAvatarUrl())
                 .createdAt(chatRoom.getCreatedAt())
                 .participantIds(participantIds)
                 .build();

@@ -17,5 +17,7 @@ public class MessageEvent {
     private Long senderId;
     private String senderUsername;
     private String content;
+    private String messageType; // TEXT, IMAGE, VIDEO, VOICE
+    private String fileUrl;
     private LocalDateTime timestamp;
 }

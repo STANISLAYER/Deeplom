@@ -6,7 +6,24 @@ const colors = [
   '#72b1df', '#f4a460', '#87ceeb', '#dda0dd',
 ];
 
-const Avatar = ({ name, size = 45, style = {} }) => {
+const Avatar = ({ name, size = 45, style = {}, imageUrl }) => {
+  if (imageUrl) {
+    return (
+      <img
+        src={imageUrl}
+        alt={name || ''}
+        style={{
+          width: size,
+          height: size,
+          minWidth: size,
+          borderRadius: '50%',
+          objectFit: 'cover',
+          ...style,
+        }}
+      />
+    );
+  }
+
   const initials = (name || '?')
     .split(' ')
     .map(w => w[0])

@@ -30,10 +30,10 @@ const Auth = ({ onLogin }) => {
       // Decode JWT to get userId
       const payload = JSON.parse(atob(token.split('.')[1]));
 
-      localStorage.setItem('token', token);
-      localStorage.setItem('username', user);
-      localStorage.setItem('userId', payload.sub);
-      localStorage.setItem('role', role);
+      sessionStorage.setItem('token', token);
+      sessionStorage.setItem('username', user);
+      sessionStorage.setItem('userId', payload.sub);
+      sessionStorage.setItem('role', role);
 
       onLogin({ token, username: user, userId: payload.sub, role });
       navigate('/chat');

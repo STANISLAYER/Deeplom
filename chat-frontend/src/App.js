@@ -8,17 +8,17 @@ function App() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    // Restore session from localStorage
-    const token = localStorage.getItem('token');
-    const username = localStorage.getItem('username');
-    const userId = localStorage.getItem('userId');
-    const role = localStorage.getItem('role');
+    // Restore session from sessionStorage (per-tab)
+    const token = sessionStorage.getItem('token');
+    const username = sessionStorage.getItem('username');
+    const userId = sessionStorage.getItem('userId');
+    const role = sessionStorage.getItem('role');
 
     if (token && username && userId) {
       setUser({ token, username, userId, role });
     }
 
-    // Restore theme
+    // Restore theme (shared across tabs)
     const theme = localStorage.getItem('theme') || 'light';
     document.documentElement.setAttribute('data-theme', theme);
   }, []);
@@ -29,7 +29,7 @@ function App() {
 
   const handleLogout = () => {
     setUser(null);
-    localStorage.clear();
+    sessionStorage.clear();
   };
 
   return (

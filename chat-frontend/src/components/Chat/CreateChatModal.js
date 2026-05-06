@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { createChat } from '../../services/api';
-import { getUserByUsername } from '../../services/api';
+import React, { useState, useEffect } from 'react';
+import { createChat, getUserByUsername, getAllUsers } from '../../services/api';
+import Avatar from './Avatar';
 import './CreateChatModal.css';
 
 const CreateChatModal = ({ onClose, onChatCreated, user }) => {
@@ -8,8 +8,18 @@ const CreateChatModal = ({ onClose, onChatCreated, user }) => {
   const [chatType, setChatType] = useState('GROUP');
   const [participantInput, setParticipantInput] = useState('');
   const [participants, setParticipants] = useState([]);
+  const [allUsers, setAllUsers] = useState([]);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    getAllUsers()
+      .then(res => {
+        const users = res.data.filter(u => String(u.id) !== String(user.userId));
+        setAllUsers(users);
+      })
+      .catch(err => console.error('Failed to load users:', err));
+  }, [user.userId]);
 
   const addParticipant = async () => {
     const username = participantInput.trim();
@@ -33,8 +43,14 @@ const CreateChatModal = ({ onClose, onChatCreated, user }) => {
     }
   };
 
-  const removeParticipant = (username) => {
-    setParticipants(participants.filter(p => p.username !== username));
+  const addParticipantFromList = (userToAdd) => {
+    if (participants.find(p => p.id === userToAdd.id)) return;
+    setParticipants([...participants, { id: userToAdd.id, username: userToAdd.username }]);
+    setError('');
+  };
+
+  const removeParticipant = (id) => {
+    setParticipants(participants.filter(p => p.id !== id));
   };
 
   const handleKeyDown = (e) => {
@@ -66,6 +82,10 @@ const CreateChatModal = ({ onClose, onChatCreated, user }) => {
       setLoading(false);
     }
   };
+
+  const availableUsers = allUsers.filter(
+    u => !participants.find(p => p.id === u.id)
+  );
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -108,7 +128,7 @@ const CreateChatModal = ({ onClose, onChatCreated, user }) => {
           </div>
 
           <div className="form-group">
-            <label>Добавить участников</label>
+            <label>Добавить по имени</label>
             <div style={{ display: 'flex', gap: '8px' }}>
               <input
                 type="text"
@@ -123,35 +143,46 @@ const CreateChatModal = ({ onClose, onChatCreated, user }) => {
                 +
               </button>
             </div>
-            <p className="participant-help">Введите имя и нажмите Enter или +</p>
           </div>
 
           {participants.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' }}>
-              {participants.map(p => (
-                <span
-                  key={p.id}
-                  style={{
-                    padding: '4px 12px',
-                    background: 'var(--accent-light)',
-                    color: 'var(--accent)',
-                    borderRadius: '16px',
-                    fontSize: '13px',
-                    fontWeight: 500,
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px'
-                  }}
-                >
-                  {p.username}
-                  <span
-                    onClick={() => removeParticipant(p.username)}
-                    style={{ cursor: 'pointer', fontWeight: 700 }}
-                  >
-                    ×
+            <div className="selected-participants">
+              <label className="participants-label">Выбранные участники:</label>
+              <div className="participants-chips">
+                {participants.map(p => (
+                  <span key={p.id} className="participant-chip">
+                    {p.username}
+                    <span
+                      onClick={() => removeParticipant(p.id)}
+                      className="chip-remove"
+                    >
+                      ×
+                    </span>
                   </span>
-                </span>
-              ))}
+                ))}
+              </div>
+            </div>
+          )}
+
+          {availableUsers.length > 0 && (
+            <div className="form-group">
+              <label>Доступные пользователи</label>
+              <div className="users-list">
+                {availableUsers.map(u => (
+                  <div
+                    key={u.id}
+                    className="user-list-item"
+                    onClick={() => addParticipantFromList(u)}
+                  >
+                    <Avatar name={u.username} size={36} />
+                    <div className="user-list-info">
+                      <span className="user-list-name">{u.username}</span>
+                      <span className="user-list-email">{u.email}</span>
+                    </div>
+                    <span className="user-list-add">+</span>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </div>

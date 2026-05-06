@@ -39,6 +39,8 @@ public class MessageService {
                 .senderId(message.getSenderId())
                 .senderUsername(message.getSenderUsername())
                 .content(message.getContent())
+                .messageType(message.getMessageType())
+                .fileUrl(message.getFileUrl())
                 .timestamp(message.getTimestamp())
                 .status(message.getStatus().name())
                 .build();

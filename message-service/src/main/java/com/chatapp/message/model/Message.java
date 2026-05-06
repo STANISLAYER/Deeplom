@@ -29,6 +29,11 @@ public class Message {
 
     private String content;
 
+    @Builder.Default
+    private String messageType = "TEXT"; // TEXT, IMAGE, VIDEO, VOICE
+
+    private String fileUrl;
+
     @Indexed
     private LocalDateTime timestamp;
 

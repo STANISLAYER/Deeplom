@@ -16,6 +16,8 @@ public class MessageDto {
     private Long senderId;
     private String senderUsername;
     private String content;
+    private String messageType;
+    private String fileUrl;
     private LocalDateTime timestamp;
     private String status;
 }

@@ -64,9 +64,23 @@ const ChatPage = ({ user, onLogout }) => {
     setActiveChat(newChat);
   };
 
+  const handleChatDeleted = (chatId) => {
+    setChats(prev => prev.filter(c => c.id !== chatId));
+    if (activeChat?.id === chatId) {
+      setActiveChat(null);
+    }
+  };
+
+  const handleAvatarUpdated = (chatId, avatarUrl) => {
+    setChats(prev => prev.map(c => c.id === chatId ? { ...c, avatarUrl } : c));
+    if (activeChat?.id === chatId) {
+      setActiveChat(prev => ({ ...prev, avatarUrl }));
+    }
+  };
+
   const handleLogout = () => {
     disconnect();
-    localStorage.clear();
+    sessionStorage.clear();
     onLogout();
   };
 
@@ -89,11 +103,13 @@ const ChatPage = ({ user, onLogout }) => {
         onLogout={handleLogout}
         onToggleTheme={toggleTheme}
         theme={theme}
+        onChatDeleted={handleChatDeleted}
       />
 
       <ChatWindow
         chat={activeChat}
         user={user}
+        onAvatarUpdated={handleAvatarUpdated}
       />
 
       {showCreateModal && (

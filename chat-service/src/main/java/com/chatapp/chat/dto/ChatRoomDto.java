@@ -16,6 +16,7 @@ public class ChatRoomDto {
     private String name;
     private String type;
     private Long creatorId;
+    private String avatarUrl;
     private LocalDateTime createdAt;
     private Set<Long> participantIds;
 }

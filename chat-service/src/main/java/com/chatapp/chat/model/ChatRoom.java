@@ -32,6 +32,9 @@ public class ChatRoom {
     @Column(name = "creator_id", nullable = false)
     private Long creatorId;
 
+    @Column(name = "avatar_url")
+    private String avatarUrl;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 

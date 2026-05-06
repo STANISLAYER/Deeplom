@@ -40,6 +40,8 @@ public class WebSocketChatController {
                 .senderId(message.getSenderId())
                 .senderUsername(message.getSenderUsername())
                 .content(message.getContent())
+                .messageType(message.getMessageType() != null ? message.getMessageType() : "TEXT")
+                .fileUrl(message.getFileUrl())
                 .timestamp(message.getTimestamp())
                 .build();
 

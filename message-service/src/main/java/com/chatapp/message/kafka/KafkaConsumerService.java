@@ -14,7 +14,7 @@ public class KafkaConsumerService {
 
     private final MessageRepository messageRepository;
 
-    @KafkaListener(topics = "chat-messages", groupId = "message-service-group")
+    @KafkaListener(topics = "chat-messages", groupId = "message-service-v3")
     public void consumeMessage(MessageEvent event) {
         log.info("Получено сообщение из Kafka: chatRoomId={}, senderId={}",
                 event.getChatRoomId(), event.getSenderId());
@@ -24,6 +24,8 @@ public class KafkaConsumerService {
                 .senderId(event.getSenderId())
                 .senderUsername(event.getSenderUsername())
                 .content(event.getContent())
+                .messageType(event.getMessageType() != null ? event.getMessageType() : "TEXT")
+                .fileUrl(event.getFileUrl())
                 .timestamp(event.getTimestamp())
                 .build();
 

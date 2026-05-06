@@ -4,19 +4,27 @@ server:
 spring:
   application:
     name: message-service
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
   data:
     mongodb:
       uri: mongodb://chatapp:chatapp123@localhost:27017/messages_db?authSource=admin
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
-      group-id: message-service-group
-      auto-offset-reset: earliest
+      group-id: message-service-v3
+      auto-offset-reset: latest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
         spring.json.trusted.packages: "*"
         spring.json.value.default.type: com.chatapp.message.kafka.MessageEvent
+        spring.json.use.type.headers: false
+
+file:
+  upload-dir: uploads
 
 eureka:
   client:

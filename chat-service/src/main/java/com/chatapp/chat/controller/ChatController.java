@@ -43,4 +43,20 @@ public class ChatController {
             @PathVariable Long participantId) {
         return ResponseEntity.ok(chatService.addParticipant(chatId, participantId));
     }
+
+    @PutMapping("/{chatId}/avatar")
+    public ResponseEntity<ChatRoomDto> updateAvatar(
+            @PathVariable Long chatId,
+            @RequestBody java.util.Map<String, String> body) {
+        String avatarUrl = body.get("avatarUrl");
+        return ResponseEntity.ok(chatService.updateAvatar(chatId, avatarUrl));
+    }
+
+    @DeleteMapping("/{chatId}")
+    public ResponseEntity<Void> deleteChat(
+            @PathVariable Long chatId,
+            @RequestHeader("X-User-Id") Long userId) {
+        chatService.deleteChat(chatId, userId);
+        return ResponseEntity.noContent().build();
+    }
 }

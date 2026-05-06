@@ -14,7 +14,7 @@ public class KafkaConsumerService {
 
     private final NotificationService notificationService;
 
-    @KafkaListener(topics = "chat-messages", groupId = "notification-service-group")
+    @KafkaListener(topics = "chat-messages", groupId = "notification-service-v2")
     public void consumeMessage(MessageEvent event) {
         log.info("Notification Service: получено событие из Kafka — chatRoomId={}, от {}",
                 event.getChatRoomId(), event.getSenderUsername());

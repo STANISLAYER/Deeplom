@@ -9,6 +9,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Service
 @RequiredArgsConstructor
 public class AuthService {
@@ -90,6 +93,19 @@ public class AuthService {
                 .createdAt(user.getCreatedAt())
                 .active(user.isActive())
                 .build();
+    }
+
+    public List<UserDto> getAllUsers() {
+        return userRepository.findAll().stream()
+                .map(user -> UserDto.builder()
+                        .id(user.getId())
+                        .username(user.getUsername())
+                        .email(user.getEmail())
+                        .role(user.getRole().name())
+                        .createdAt(user.getCreatedAt())
+                        .active(user.isActive())
+                        .build())
+                .collect(Collectors.toList());
     }
 
     public boolean validateToken(String token) {
